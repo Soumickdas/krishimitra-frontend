@@ -1,0 +1,12 @@
+.card {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  background: #334155;
+}
