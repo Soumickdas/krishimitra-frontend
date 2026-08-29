@@ -2,7 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
-import Weather from "./pages/Weather";
+import Weather from "./pages/weather";
 import CropDiagnosis from "./pages/CropDiagnosis";
 import GovtSchemes from "./pages/GovtSchemes";
 import AdminDashboard from "./pages/AdminDashboard";
