@@ -36,7 +36,7 @@ function CropDiagnosis() {
     setDiagnosis(null);
 
     try {
-      const res = await fetch("http://localhost:5000/api/diagnose", {
+      const res = await fetch("https://krishimitra-backend-c19c.onrender.com/api/diagnose", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ image: imageBase64, mimeType }),

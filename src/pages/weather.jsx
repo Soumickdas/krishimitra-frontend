@@ -25,7 +25,7 @@ export default function Weather() {
         setWeather(null);
 
         try {
-            const res = await fetch(`http://localhost:5000/api/weather?city=${searchCity}`);
+            const res = await fetch(`https://krishimitra-backend-c19c.onrender.com/api/weather?city=${searchCity}`);
             const data = await res.json();
 
             if (res.ok) {

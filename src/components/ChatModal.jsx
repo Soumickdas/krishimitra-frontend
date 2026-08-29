@@ -65,21 +65,27 @@ export default function ChatModal({ isOpen, onClose, initialMessage = "" }) {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:5000/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: userMsg.content,
-          history: updated.map(({ role, content }) => ({ role, content })),
-          language: selectedLanguage.code,
-        }),
-      });
+      const res = await fetch(
+        "://krishimitra-backend-c19c.onrender.com/api/chat",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: userMsg.content,
+            history: updated.map(({ role, content }) => ({ role, content })),
+            language: selectedLanguage.code,
+          }),
+        },
+      );
       const data = await res.json();
       setMessages([...updated, { role: "assistant", content: data.reply }]);
     } catch {
       setMessages([
         ...updated,
-        { role: "assistant", content: "⚠️ Could not reach KrishiMitra. Please try again." },
+        {
+          role: "assistant",
+          content: "⚠️ Could not reach KrishiMitra. Please try again.",
+        },
       ]);
     } finally {
       setLoading(false);
@@ -180,7 +186,9 @@ export default function ChatModal({ isOpen, onClose, initialMessage = "" }) {
                       <Globe size={18} />
                       Language
                     </span>
-                    <span className="text-gray-400 text-xs">{selectedLanguage.label}</span>
+                    <span className="text-gray-400 text-xs">
+                      {selectedLanguage.label}
+                    </span>
                   </button>
                 </div>
               )}
@@ -199,7 +207,9 @@ export default function ChatModal({ isOpen, onClose, initialMessage = "" }) {
                       key={lang.code}
                       onClick={() => handleLanguageSelect(lang)}
                       className={`w-full flex items-center justify-between px-4 py-2.5 hover:bg-gray-800 transition text-sm ${
-                        selectedLanguage.code === lang.code ? "text-green-400" : "text-white"
+                        selectedLanguage.code === lang.code
+                          ? "text-green-400"
+                          : "text-white"
                       }`}
                     >
                       {lang.label}
@@ -230,7 +240,9 @@ export default function ChatModal({ isOpen, onClose, initialMessage = "" }) {
               setMenuView("main");
             }}
             className={`p-2.5 rounded-full transition ${
-              menuOpen ? "bg-gray-200 text-gray-800" : "text-gray-500 hover:bg-gray-100"
+              menuOpen
+                ? "bg-gray-200 text-gray-800"
+                : "text-gray-500 hover:bg-gray-100"
             }`}
             title="More options"
           >

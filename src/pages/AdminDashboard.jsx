@@ -10,10 +10,10 @@ export default function AdminDashboard() {
     const fetchData = async () => {
       try {
         const [usersRes, statsRes] = await Promise.all([
-          fetch("http://localhost:5000/api/admin/users", {
+          fetch("https://krishimitra-backend-c19c.onrender.com/api/admin/users", {
             headers: { Authorization: `Bearer ${token}` },
           }),
-          fetch("http://localhost:5000/api/admin/stats", {
+          fetch("https://krishimitra-backend-c19c.onrender.com/api/admin/stats", {
             headers: { Authorization: `Bearer ${token}` },
           }),
         ]);

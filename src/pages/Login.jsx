@@ -23,7 +23,7 @@ function Login() {
         setLoading(true);
         setError("");
         try {
-            const response = await fetch("http://localhost:5000/api/auth/login", {
+            const response = await fetch("https://krishimitra-backend-c19c.onrender.com/api/auth/login", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ email, password }),
@@ -47,7 +47,7 @@ function Login() {
             setGoogleLoading(true);
             setError("");
             try {
-                const response = await fetch("http://localhost:5000/api/auth/google", {
+                const response = await fetch("https://krishimitra-backend-c19c.onrender.com/api/auth/google", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ access_token: tokenResponse.access_token }),
